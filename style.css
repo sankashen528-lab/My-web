@@ -1,0 +1,339 @@
+/* ---------- Colours & fonts ---------- */
+:root {
+  --navy: #0b2545;
+  --sea: #13a3b4;
+  --sun: #ffc93c;
+  --mist: #eef6f8;
+  --white: #ffffff;
+  --text: #1d2b3a;
+
+  --font-heading: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+/* ---------- Basics ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.6;
+  background: var(--white);
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #ffd965;
+}
+
+.btn-small {
+  padding: 8px 20px;
+}
+
+.btn-light {
+  background: var(--white);
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 6%;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav a:not(.btn):hover {
+  text-decoration: underline;
+}
+
+.nav .btn {
+  color: var(--navy);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6% 9vh;
+  background:
+    linear-gradient(to top, rgba(11, 37, 69, 0.85), rgba(11, 37, 69, 0.15) 70%),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80")
+    center / cover no-repeat;
+}
+
+.hero-text {
+  max-width: 640px;
+  color: var(--white);
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: 30px;
+  max-width: 520px;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 90px 6%;
+}
+
+.section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.section-intro {
+  max-width: 520px;
+  margin-bottom: 44px;
+}
+
+.section-dark {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.section-dark h2 {
+  color: var(--white);
+}
+
+/* ---------- Destination cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--mist);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card img {
+  height: 230px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 20px 22px 24px;
+}
+
+.card-body h3 {
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+/* ---------- Packages ---------- */
+.packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.package {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+}
+
+.package-featured {
+  background: var(--sea);
+  border-color: var(--sea);
+}
+
+.package h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.package ul {
+  list-style: none;
+  margin-bottom: 28px;
+  flex-grow: 1;
+}
+
+.package li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.package .btn {
+  align-self: flex-start;
+}
+
+/* ---------- Why us ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.feature h3 {
+  font-size: 1.3rem;
+  color: var(--sea);
+  margin-bottom: 8px;
+}
+
+/* ---------- Contact ---------- */
+.section-contact {
+  background: var(--mist);
+}
+
+.contact-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info {
+  margin-top: 24px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  background: var(--white);
+  border-radius: 14px;
+}
+
+.form label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.form input,
+.form textarea {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border: 1px solid #c5d3d9;
+  border-radius: 8px;
+}
+
+.form .btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 28px 6%;
+  text-align: center;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .nav a:not(.btn) {
+    display: none;
+  }
+
+  .contact-box {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .section {
+    padding: 64px 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
